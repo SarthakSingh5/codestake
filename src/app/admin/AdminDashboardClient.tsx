@@ -230,7 +230,7 @@ export default function AdminDashboardClient({
           <Link href="/problems" className="hover:underline flex items-center gap-1 font-black">
             Arena ↗
           </Link>
-          <Link href="/wallet" className="hover:underline flex items-center gap-1 font-black">
+          <Link href="/ledger" className="hover:underline flex items-center gap-1 font-black">
             Ledger ↗
           </Link>
         </div>

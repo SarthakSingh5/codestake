@@ -108,36 +108,51 @@ export default function UnifiedPoliciesPage() {
             </h2>
 
             <p>
-              CodeStake charges $0 upfront to enter challenges. Winners pay $0.00.
+              CodeStake charges $0 upfront to enter challenges. Users who complete their challenge successfully pay $0.00.
             </p>
             <p>
               Payments made through Stripe or Razorpay represent the voluntary settlement of incurred forfeiture debt for verification and tracking services that have already been rendered in full. Consequently, voluntary debt settlements are final and non-refundable.
             </p>
             <p>
-              If a verified platform technical malfunction caused an incorrect verdict, contact support via WhatsApp with your account details and LeetCode submission evidence for review.
+              If a verified platform technical malfunction caused an incorrect verdict, contact support via email or WhatsApp with your account details and LeetCode submission evidence for review.
             </p>
           </section>
 
           {/* 4. SUPPORT */}
           <section id="support" className="scroll-mt-20 pt-2 space-y-3">
             <h2 className="text-xl font-bold uppercase tracking-wide text-black">
-              4. Customer Support
+              4. Customer Support &amp; Contact Us
             </h2>
 
             <p className="text-neutral-800">
-              For any account questions, technical inquiries, or payment assistance, message us on WhatsApp:
+              For any account questions, technical inquiries, or payment assistance, reach out via email or WhatsApp:
             </p>
 
-            <div className="border border-neutral-300 p-4 font-mono text-sm bg-neutral-50">
-              <span className="text-neutral-500 block text-xs uppercase mb-1">WhatsApp Support:</span>
-              <a
-                href="https://wa.me/919306956061"
-                target="_blank"
-                rel="noreferrer"
-                className="text-base font-bold text-black underline"
-              >
-                +91 9306956061
-              </a>
+            <div className="border border-neutral-300 p-4 font-mono text-sm bg-neutral-50 space-y-3">
+              <div>
+                <span className="text-neutral-500 block text-xs uppercase mb-1">Support Email:</span>
+                <a
+                  href="mailto:sarthak3596@gmail.com"
+                  className="text-base font-bold text-black underline"
+                >
+                  sarthak3596@gmail.com
+                </a>
+              </div>
+              <div>
+                <span className="text-neutral-500 block text-xs uppercase mb-1">WhatsApp / Phone Support:</span>
+                <a
+                  href="https://wa.me/919306956061"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-base font-bold text-black underline"
+                >
+                  +91 9306956061
+                </a>
+              </div>
+              <div>
+                <span className="text-neutral-500 block text-xs uppercase mb-1">Operating Region:</span>
+                <span className="text-sm font-bold text-black">India (Online SaaS Platform)</span>
+              </div>
             </div>
           </section>
 

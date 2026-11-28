@@ -62,7 +62,7 @@ export default function LedgerClient({ items }: { items: LedgerItem[] }) {
             </span>
           </h2>
           <p className="text-xs text-gray-300 font-bold uppercase tracking-wider mt-0.5">
-            Itemized battle record of stakes defended and penalties incurred under pressure.
+            Itemized accountability record of commitments completed and penalties incurred.
           </p>
         </div>
 
@@ -110,7 +110,7 @@ export default function LedgerClient({ items }: { items: LedgerItem[] }) {
           <h3 className="text-lg font-black text-black mb-1">No Matches Recorded</h3>
           <p className="text-xs text-gray-600 max-w-sm mx-auto mb-6">
             {filter === "defended"
-              ? "You haven't defended any stakes yet. Win challenges on LeetCode to build your defense wall!"
+              ? "You haven't completed any commitments yet. Finish challenges on LeetCode to build your track record!"
               : "No capital lost! Zero debt on record."}
           </p>
           <a

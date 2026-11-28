@@ -48,7 +48,7 @@ export async function POST(req: Request) {
       ],
       mode: 'payment',
       success_url: `${origin}/payment-success`,
-      cancel_url: `${origin}/wallet?canceled=true`,
+      cancel_url: `${origin}/ledger?canceled=true`,
       metadata: {
         userId: user.id,
         baseAmountCents: amountCents.toString(), // Used by webhook to credit base amount

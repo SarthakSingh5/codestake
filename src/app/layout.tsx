@@ -3,8 +3,8 @@ import "./globals.css";
 import Footer from "@/app/components/Footer";
 
 export const metadata: Metadata = {
-  title: "CodeStake | High-Stakes Coding Arena",
-  description: "Put real stakes on your coding discipline with behavioral commitment contracts.",
+  title: "CodeStake | Algorithmic Accountability & Interview Discipline",
+  description: "Enforce self-imposed coding commitment contracts on LeetCode with automated verification.",
 };
 
 export default function RootLayout({

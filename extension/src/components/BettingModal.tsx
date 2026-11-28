@@ -473,7 +473,7 @@ export function BettingModal({
 
                 <div className="text-center mb-4">
                   <a
-                    href={`${API_BASE_URL}/wallet`}
+                    href={`${API_BASE_URL}/ledger`}
                     target="_blank"
                     rel="noreferrer"
                     className="text-[11px] text-black font-black uppercase tracking-wider hover:underline"

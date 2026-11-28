@@ -159,20 +159,13 @@ export default function ProblemWorkspace({
     };
   }, [activeSession]);
 
-  // ── Typing Speed Trap ──────────────────────────────────────────────────────
+  // ── Preventative Anti-Cheat Input Guard ────────────────────────────────────
   const handleCodeChange = async (newCode: string) => {
     if (activeSession) {
       const delta = newCode.length - lastCodeLength.current;
-      // If they magically typed more than 15 characters in a single event, they injected a script/pasted
+      // Reject bulk paste/script insertions without incurring financial penalties
       if (delta > 15) {
-        try {
-          await failStakeSession(activeSession.id);
-          setActiveSession(null);
-          router.refresh();
-          alert("ANTI-CHEAT TRIGGERED: Impossible typing speed detected. You have lost your stake.");
-        } catch (e) {
-          console.error("Failed to fail session on speed trap", e);
-        }
+        alert("ANTI-CHEAT ACTIVE: Bulk paste and external code insertion are disabled during timed challenges.");
         return; // Reject the code change
       }
     }
@@ -388,7 +381,7 @@ export default function ProblemWorkspace({
                 Hardcore Mode
               </h2>
               <p className="text-black font-bold uppercase tracking-widest text-sm mb-6">
-                You must stake real money to view this problem. Configure your challenge below.
+                Configure your commitment contract below to begin timed interview practice.
               </p>
 
               <div className="bg-white border-4 border-black p-6 mb-6 text-left space-y-4 shadow-[6px_6px_0_0_#000]">
@@ -397,7 +390,7 @@ export default function ProblemWorkspace({
                   <span className="text-white bg-[#00ff66] px-2 py-1 font-black text-lg border-2 border-black">${(walletBalance / 100).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between items-center text-sm border-b-2 border-black pb-2">
-                  <span className="text-black font-black uppercase tracking-widest">Your Stake:</span>
+                  <span className="text-black font-black uppercase tracking-widest">Commitment:</span>
                   <select
                     value={stakeAmount}
                     onChange={(e) => setStakeAmount(Number(e.target.value))}
@@ -443,7 +436,7 @@ export default function ProblemWorkspace({
 
               {walletBalance < 0 ? (
                 <button
-                  onClick={() => router.push('/wallet')}
+                  onClick={() => router.push('/ledger')}
                   className="nb-btn nb-btn-danger w-full py-4 text-xl tracking-[0.2em] mb-4"
                 >
                   Pay Debt

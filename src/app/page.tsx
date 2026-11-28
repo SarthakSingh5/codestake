@@ -16,10 +16,9 @@ export default async function Home() {
   }
   // If logged out, show the Landing Page
   return (
-    <div className="min-h-screen flex flex-col items-center px-4 relative font-sans overflow-hidden">
-      {/* Navbar will be rendered via layout or top level, assuming it's separate. If not, this is just the hero. */}
-
-      <div className="relative w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 lg:gap-16 z-10 py-20 md:py-32">
+    <div className="flex-1 flex flex-col items-center px-4 relative font-sans overflow-hidden">
+      {/* Hero Section */}
+      <div className="relative w-full max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 lg:gap-16 z-10 py-16 md:py-24">
 
         {/* Left column: Copy & CTA */}
         <div className="flex-1 text-center md:text-left flex flex-col items-center md:items-start z-10">
@@ -69,8 +68,8 @@ export default async function Home() {
             <pre className="font-mono text-sm md:text-base text-black font-bold overflow-x-auto bg-white p-4 border-4 border-black shadow-[inset_4px_4px_0_0_#000]">
               <code>
                 <span className="text-black">function</span> <span className="bg-[#00ff66] px-1">succeed</span>() {'{\n'}
-                {'  '}const mindset = <span className="bg-[#ffcc00] px-1">"unbreakable"</span>;{'\n'}
-                {'  '}while (mindset === <span className="bg-[#ffcc00] px-1">"unbreakable"</span>) {'{\n'}
+                {'  '}const mindset = <span className="bg-[#ffcc00] px-1">&quot;unbreakable&quot;</span>;{'\n'}
+                {'  '}while (mindset === <span className="bg-[#ffcc00] px-1">&quot;unbreakable&quot;</span>) {'{\n'}
                 {'    '}practice();{'\n'}
                 {'    '}if (<span className="bg-[#ff3333] text-white px-1">fail()</span>) learn();{'\n'}
                 {'    '}else <span className="bg-[#00ff66] px-1">win()</span>;{'\n'}
@@ -80,10 +79,12 @@ export default async function Home() {
             </pre>
 
             <div className="mt-8 border-t-4 border-black pt-6 bg-[#ffcc00] -mx-8 px-8 -mb-8 pb-8 border-b-0 border-l-0 border-r-0">
-              <blockquote className="text-black font-black uppercase text-xl leading-snug">
-                "True mastery requires skin in the game."
+              <blockquote className="text-black font-black uppercase text-2xl leading-snug">
+                &ldquo;Burn the ships.&rdquo;
               </blockquote>
-              <p className="mt-2 text-sm font-bold">— CodeStake Philosophy</p>
+              <p className="mt-2 text-xs font-black uppercase tracking-wider text-black">
+                — Hernán Cortés (1519)
+              </p>
             </div>
           </div>
           {/* Background decorative box */}
@@ -91,6 +92,70 @@ export default async function Home() {
         </div>
 
       </div>
+
+      {/* How It Works & Pricing Section */}
+      <section className="w-full max-w-6xl mx-auto pb-20 z-10">
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b-4 border-black pb-4">
+          <div>
+            <span className="inline-block bg-[#ffcc00] border-2 border-black px-2.5 py-0.5 text-xs font-black uppercase tracking-widest shadow-[2px_2px_0_0_#000] mb-2">
+              Transparent Accountability &amp; Pricing
+            </span>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-black">
+              How CodeStake Works
+            </h2>
+          </div>
+          <p className="text-xs font-mono font-bold uppercase text-neutral-700">
+            Skill-Based Behavioral SaaS • $0 Upfront
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="nb-box p-6 bg-white flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <span className="bg-[#00ff66] border-2 border-black px-2.5 py-1 text-xs font-black uppercase shadow-[2px_2px_0_0_#000]">
+                01 // Free Tool
+              </span>
+              <span className="font-mono font-black text-lg text-black">$0</span>
+            </div>
+            <h3 className="text-lg font-black uppercase tracking-tight text-black mb-2">
+              Chrome Extension &amp; Strict Mode
+            </h3>
+            <p className="text-sm font-medium text-neutral-800 leading-relaxed">
+              Use the CodeStake Chrome Extension on LeetCode to simulate interview conditions (clipboard guard and clean boilerplate) completely free.
+            </p>
+          </div>
+
+          <div className="nb-box p-6 bg-white flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <span className="bg-[#ffcc00] border-2 border-black px-2.5 py-1 text-xs font-black uppercase shadow-[2px_2px_0_0_#000]">
+                02 // $0 Upfront
+              </span>
+              <span className="font-mono font-black text-lg text-black">$0 Deposit</span>
+            </div>
+            <h3 className="text-lg font-black uppercase tracking-tight text-black mb-2">
+              Set Personal Coding Goals
+            </h3>
+            <p className="text-sm font-medium text-neutral-800 leading-relaxed">
+              Commit to daily quotas (Blood Pact), timed sessions, or single-attempt challenges with no prepaid deposit. Solve cleanly to pay $0.00.
+            </p>
+          </div>
+
+          <div className="nb-box p-6 bg-white flex flex-col">
+            <div className="flex items-center justify-between mb-4">
+              <span className="bg-[#ff3333] text-white border-2 border-black px-2.5 py-1 text-xs font-black uppercase shadow-[2px_2px_0_0_#000]">
+                03 // Post-Pay Tab
+              </span>
+              <span className="font-mono font-black text-lg text-black">$1 – $50+</span>
+            </div>
+            <h3 className="text-lg font-black uppercase tracking-tight text-black mb-2">
+              Pay Only If You Fail
+            </h3>
+            <p className="text-sm font-medium text-neutral-800 leading-relaxed">
+              If you fail a challenge deadline, your user-selected accountability fee is logged on your Debt Ledger for voluntary settlement via Stripe or Razorpay.
+            </p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

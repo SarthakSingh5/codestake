@@ -75,31 +75,41 @@ export default function AuthForm({ mode }: AuthFormProps) {
   const isSignup = mode === "signup";
 
   return (
-    <div className="min-h-screen bg-[#f8f8f8] flex items-center justify-center px-4 font-sans">
-      <div className="w-full max-w-sm">
-        {/* Brand */}
-        <div className="mb-6 text-center">
-          <Link href="/" className="inline-block bg-white border-4 border-black px-5 py-2 shadow-[4px_4px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] transition-all">
-            <span className="text-2xl font-black uppercase tracking-tighter text-black">CodeStake</span>
+    <div className="flex-1 flex flex-col items-center justify-center px-4 py-12 font-sans">
+      <div className="w-full max-w-[400px]">
+        {/* Brand Header (stacked vertically) */}
+        <div className="mb-7 flex flex-col items-center gap-3 text-center">
+          <Link
+            href="/"
+            className="inline-block bg-white border-4 border-black px-6 py-2 shadow-[4px_4px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] transition-all"
+          >
+            <span className="text-2xl font-black uppercase tracking-tighter text-black">
+              CodeStake
+            </span>
           </Link>
-          <p className="mt-3 text-xs font-black uppercase tracking-widest text-black bg-[#ffcc00] border-2 border-black inline-block px-2 py-0.5 shadow-[2px_2px_0_0_#000]">
-            {isSignup ? "Create your account" : "Enter the Arena"}
-          </p>
+          <span className="text-[11px] font-black uppercase tracking-widest text-black bg-[#ffcc00] border-2 border-black px-3 py-1 shadow-[2px_2px_0_0_#000] -rotate-1">
+            {isSignup ? "Create Your Account" : "Enter The Arena"}
+          </span>
         </div>
 
-        {/* Card */}
-        <div className="nb-box p-6 border-4 border-black bg-white shadow-[8px_8px_0_0_#000] relative">
-          <div className="absolute top-0 left-0 w-full h-2 bg-[#00ff66] border-b-4 border-black" />
+        {/* Main Card */}
+        <div className="nb-box p-7 border-4 border-black bg-white shadow-[8px_8px_0_0_#000] relative">
+          <div className="absolute top-0 left-0 w-full h-2.5 bg-[#00ff66] border-b-4 border-black" />
 
-          <div className="mt-2 space-y-4">
-            <p className="text-xs font-bold text-black/80 text-center leading-relaxed">
-              {isSignup
-                ? "Sign up in one click to verify your account and sync the Chrome Extension."
-                : "Sign in with your verified developer account to access your ledger & extension."}
-            </p>
+          <div className="mt-2 space-y-5">
+            <div className="text-center space-y-1.5">
+              <h1 className="text-xl font-black uppercase tracking-tight text-black">
+                {isSignup ? "Get Started" : "Welcome Back"}
+              </h1>
+              <p className="text-xs font-bold text-neutral-600 leading-relaxed">
+                {isSignup
+                  ? "Sign up in one click to sync the Chrome extension & start on LeetCode."
+                  : "Sign in with Google or GitHub to access your extension & ledger."}
+              </p>
+            </div>
 
             {/* Social OAuth providers */}
-            <div className="flex flex-col gap-3">
+            <div className="flex flex-col gap-3.5 pt-1">
               {SOCIAL_PROVIDERS.map((provider) => {
                 const isBusy = loadingProvider === provider.id;
                 return (
@@ -109,18 +119,18 @@ export default function AuthForm({ mode }: AuthFormProps) {
                     type="button"
                     disabled={loadingProvider !== null}
                     onClick={() => handleSocialLogin(provider.id)}
-                    className={`nb-btn w-full py-3 px-4 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-[4px_4px_0_0_#000] disabled:opacity-60 ${provider.buttonClass}`}
+                    className={`nb-btn w-full py-3.5 px-4 text-xs font-black uppercase tracking-wider flex items-center justify-center gap-3 shadow-[4px_4px_0_0_#000] disabled:opacity-60 ${provider.buttonClass}`}
                   >
                     {provider.icon}
-                    {isBusy ? `Connecting ${provider.label}...` : `Continue with ${provider.label}`}
+                    <span>{isBusy ? `Connecting ${provider.label}...` : `Continue with ${provider.label}`}</span>
                   </button>
                 );
               })}
             </div>
 
             {isSignup && (
-              <p className="text-[11px] text-neutral-600 font-medium text-center leading-tight pt-1">
-                By signing up, you certify you are 18+ and agree to our{" "}
+              <p className="text-[11px] text-neutral-600 font-medium text-center leading-relaxed">
+                By continuing, you confirm you are 18+ and agree to our{" "}
                 <Link href="/terms" target="_blank" className="font-bold underline text-black hover:bg-[#ffcc00] px-0.5">
                   Terms &amp; Policies
                 </Link>
@@ -130,7 +140,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
             {displayedError && (
               <div
-                className="text-xs font-bold uppercase p-2 border-2 border-black text-center bg-[#ff3333] text-white"
+                className="text-xs font-bold uppercase p-2.5 border-2 border-black text-center bg-[#ff3333] text-white shadow-[2px_2px_0_0_#000]"
                 role="status"
                 aria-live="polite"
               >
@@ -149,6 +159,16 @@ export default function AuthForm({ mode }: AuthFormProps) {
               {isSignup ? "Log in" : "Sign up"}
             </Link>
           </div>
+        </div>
+
+        {/* Back to Home */}
+        <div className="mt-5 text-center">
+          <Link
+            href="/"
+            className="text-xs font-mono font-bold text-neutral-600 hover:text-black uppercase tracking-wider"
+          >
+            ← Back to Home
+          </Link>
         </div>
       </div>
     </div>

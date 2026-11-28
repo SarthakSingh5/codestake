@@ -57,7 +57,7 @@ export async function POST(req: Request) {
       },
       // Since they are in the extension, we can redirect them to a generic success page on our domain
       success_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://codestake-zeta.vercel.app'}/payment-success`,
-      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://codestake-zeta.vercel.app'}/wallet?canceled=true`,
+      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://codestake-zeta.vercel.app'}/ledger?canceled=true`,
     });
 
     return NextResponse.json({ url: session.url }, { headers: corsHeaders });

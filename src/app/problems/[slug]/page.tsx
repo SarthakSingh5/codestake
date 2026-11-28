@@ -91,7 +91,7 @@ export default async function ProblemDetailPage({
 
   return (
     <div className="h-screen bg-white flex flex-col font-sans overflow-hidden">
-      <Navbar hideHardcoreToggle={true} />
+      <Navbar />
       <ProblemWorkspace
         problem={{
           id: problem.id,

@@ -352,7 +352,7 @@ export default async function WalletPage() {
                       Clean Slate
                     </span>
                     <p className="text-[11px] font-bold text-black/70 mt-1">
-                      No debts owed. Ready for high-stakes practice.
+                      No debts owed. Ready for focused interview practice.
                     </p>
                   </div>
                   <a
@@ -376,7 +376,7 @@ export default async function WalletPage() {
               <ul className="space-y-4 text-sm text-black font-bold">
                 <li className="flex items-start gap-3">
                   <span className="bg-[#00ff66] border-2 border-black w-6 h-6 flex items-center justify-center shadow-[2px_2px_0_0_#000] mt-0.5 shrink-0 text-black">✓</span>
-                  <span><span className="bg-[#ffcc00] px-1 border-2 border-black shadow-[1px_1px_0_0_#000] mr-1">Zero Upfront Escrow:</span> Place stakes instantly on LeetCode without depositing money first.</span>
+                  <span><span className="bg-[#ffcc00] px-1 border-2 border-black shadow-[1px_1px_0_0_#000] mr-1">Zero Upfront Escrow:</span> Start accountability commitments on LeetCode without depositing money upfront.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="bg-[#00ff66] border-2 border-black w-6 h-6 flex items-center justify-center shadow-[2px_2px_0_0_#000] mt-0.5 shrink-0 text-black">✓</span>

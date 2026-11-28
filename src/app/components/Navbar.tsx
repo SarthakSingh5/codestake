@@ -1,27 +1,18 @@
 import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 import { redirect } from "next/navigation";
-import HardcoreToggle from "./HardcoreToggle";
 import { lazyEvaluateExpiredStakes } from "@/app/actions/stake";
 import ExtensionSync from "./ExtensionSync";
 
-export default async function Navbar({ hideHardcoreToggle = false }: { hideHardcoreToggle?: boolean } = {}) {
+export default async function Navbar() {
   const supabase = await createSupabaseServerClient();
   const { data: { user } } = await supabase.auth.getUser();
 
-  let isHardcoreEnabled = false;
   let walletBalance = 0;
 
   if (user) {
     // 1. Lazy evaluation: Instantly fail any expired timers before showing the balance
     await lazyEvaluateExpiredStakes();
-
-    const { data: profile } = await supabase
-      .from("profiles")
-      .select("is_hardcore_mode_enabled")
-      .eq("id", user.id)
-      .single();
-    if (profile) isHardcoreEnabled = profile.is_hardcore_mode_enabled;
 
     const { data: wallet } = await supabase
       .from("wallets")
@@ -36,7 +27,7 @@ export default async function Navbar({ hideHardcoreToggle = false }: { hideHardc
   };
 
   return (
-    <nav className={`border-b-4 border-black sticky top-0 z-50 transition-colors duration-500 ${isHardcoreEnabled ? "bg-[#ff3333]" : "bg-[#ffcc00]"}`}>
+    <nav className="border-b-4 border-black sticky top-0 z-50 bg-[#ffcc00]">
       {user && <ExtensionSync userId={user.id} />}
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
@@ -48,12 +39,6 @@ export default async function Navbar({ hideHardcoreToggle = false }: { hideHardc
             <div className="hidden md:block">
               <div className="flex items-center space-x-2">
                 <Link
-                  href="/problems"
-                  className="px-4 py-2 text-sm font-black uppercase text-black border-2 border-transparent hover:border-black hover:bg-white transition-colors"
-                >
-                  Arena
-                </Link>
-                <Link
                   href="/extension"
                   className="px-4 py-2 text-sm font-black uppercase text-black border-2 border-transparent hover:border-black hover:bg-white transition-colors"
                 >
@@ -62,7 +47,7 @@ export default async function Navbar({ hideHardcoreToggle = false }: { hideHardc
                 {user && (
                   <>
                     <Link
-                      href="/wallet"
+                      href="/ledger"
                       className="flex items-center gap-2 px-4 py-2 text-sm font-black uppercase text-black border-2 border-transparent hover:border-black hover:bg-white transition-colors"
                     >
                       Ledger
@@ -77,8 +62,6 @@ export default async function Navbar({ hideHardcoreToggle = false }: { hideHardc
           </div>
           
           <div className="flex items-center gap-6">
-            {user && !hideHardcoreToggle && <HardcoreToggle initialEnabled={isHardcoreEnabled} />}
-            
             {user && (
               <form
                 action={async () => {

@@ -7,7 +7,7 @@ export default function Footer() {
   const pathname = usePathname();
 
   // Hide on embed / checkout modals
-  if (pathname?.startsWith("/wallet/embed")) {
+  if (pathname?.startsWith("/ledger/embed") || pathname?.startsWith("/wallet/embed")) {
     return null;
   }
 
@@ -25,11 +25,30 @@ export default function Footer() {
             </span>
           </div>
 
-          {/* Legal & WhatsApp Support */}
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 font-mono text-neutral-600">
+          {/* Legal & Support Links */}
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 font-mono text-neutral-600">
             <Link href="/terms" className="hover:text-black underline">
-              Terms &amp; Policies
+              Terms
             </Link>
+            <span>•</span>
+            <Link href="/privacy" className="hover:text-black underline">
+              Privacy Policy
+            </Link>
+            <span>•</span>
+            <Link href="/refund" className="hover:text-black underline">
+              Refund Policy
+            </Link>
+            <span>•</span>
+            <Link href="/contact" className="hover:text-black underline">
+              Contact Us
+            </Link>
+            <span>•</span>
+            <a
+              href="mailto:sarthak3596@gmail.com"
+              className="text-black font-bold underline"
+            >
+              sarthak3596@gmail.com
+            </a>
             <span>•</span>
             <span>
               WhatsApp:{" "}

@@ -8,7 +8,7 @@ export const metadata = {
 
 export default function SignupPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#f8f8f8]" />}>
+    <Suspense fallback={<div className="flex-1" />}>
       <AuthForm mode="signup" />
     </Suspense>
   );
