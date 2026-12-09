@@ -1,7 +1,7 @@
 import ProblemForm from "../components/ProblemForm";
 
 export const metadata = {
-  title: "Create Problem — CodeStake",
+  title: "Create Problem — OweUs",
   description: "Add a new coding problem to the platform",
 };
 

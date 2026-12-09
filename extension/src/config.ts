@@ -1,6 +1,6 @@
-// CodeStake Extension Environment Configuration
+// OweUs Extension Environment Configuration
 
-export const PRODUCTION_URL = 'https://codestake-zeta.vercel.app';
+export const PRODUCTION_URL = 'https://oweus.vercel.app';
 export const LOCAL_URL = 'http://localhost:3000';
 
 // Defaults to LOCAL_URL (http://localhost:3000) for instant local iteration.

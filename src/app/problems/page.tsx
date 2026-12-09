@@ -4,7 +4,7 @@ import Navbar from "../components/Navbar";
 import ProblemsClient from "./ProblemsClient";
 
 export const metadata = {
-  title: "Arena — CodeStake",
+  title: "Arena — OweUs",
   description: "Browse and solve coding problems.",
 };
 

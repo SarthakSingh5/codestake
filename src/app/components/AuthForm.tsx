@@ -83,8 +83,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
             href="/"
             className="inline-block bg-white border-4 border-black px-6 py-2 shadow-[4px_4px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] transition-all"
           >
-            <span className="text-2xl font-black uppercase tracking-tighter text-black">
-              CodeStake
+            <span className="text-2xl font-black tracking-tighter text-black">
+              OweUs
             </span>
           </Link>
           <span className="text-[11px] font-black uppercase tracking-widest text-black bg-[#ffcc00] border-2 border-black px-3 py-1 shadow-[2px_2px_0_0_#000] -rotate-1">

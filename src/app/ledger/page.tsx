@@ -6,7 +6,7 @@ import DepositModal from "./DepositModal";
 import LedgerClient, { LedgerItem } from "./LedgerClient";
 
 export const metadata = {
-  title: "Ledger — CodeStake",
+  title: "Ledger — OweUs",
   description: "Accountability ledger, capital defended under pressure, and settlement history.",
 };
 

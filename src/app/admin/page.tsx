@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import AdminDashboardClient, { AdminUser, AdminContract, AdminTransaction, AdminSession } from "./AdminDashboardClient";
 
 export const metadata = {
-  title: "Admin Control Center — CodeStake",
-  description: "CodeStake admin dashboard and platform oversight",
+  title: "Admin Control Center — OweUs",
+  description: "OweUs admin dashboard and platform oversight",
 };
 
 export const dynamic = "force-dynamic";

@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import AuthForm from "../components/AuthForm";
 
 export const metadata = {
-  title: "Sign up — CodeStake",
-  description: "Create your CodeStake account",
+  title: "Sign up — OweUs",
+  description: "Create your OweUs account",
 };
 
 export default function SignupPage() {

@@ -78,7 +78,7 @@ export function loadRazorpay(): Promise<boolean> {
   });
 }
 
-/** Opens the Razorpay Standard Checkout modal with CodeStake branding. */
+/** Opens the Razorpay Standard Checkout modal with OweUs branding. */
 export function openRazorpayModal({
   keyId,
   amount,
@@ -106,12 +106,12 @@ export function openRazorpayModal({
     key: keyId,
     amount,
     currency,
-    name: "CodeStake",
+    name: "OweUs",
     description,
     order_id: orderId,
     handler: onSuccess,
     prefill: {
-      name: "CodeStake User",
+      name: "OweUs User",
       ...(prefillEmail ? { email: prefillEmail } : {}),
     },
     theme: {

@@ -110,11 +110,11 @@ export function ActiveTracker({
 
         <div className="h-4 w-[1px] bg-black/30 mx-0.5 shrink-0" />
 
-        {/* Open Full CodeStake Dashboard / Active Pacts Modal */}
+        {/* Open Full OweUs Dashboard / Active Pacts Modal */}
         <button
           onClick={() => setUiState('MODAL')}
           className="text-black hover:bg-[#00ff66] border border-black p-1 transition shadow-[1px_1px_0_0_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none shrink-0"
-          title="Open CodeStake Modal & Active Pacts"
+          title="Open OweUs Modal & Active Pacts"
         >
           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 12h16M4 18h16" />

@@ -221,7 +221,7 @@ export default function AdminDashboardClient({
       <div className="bg-[#ffcc00] border-b-4 border-black px-4 py-2 flex items-center justify-between text-xs font-black uppercase tracking-widest">
         <div className="flex items-center gap-2">
           <span className="w-2.5 h-2.5 rounded-full bg-[#00ff66] border border-black animate-pulse" />
-          <span>CodeStake Master Control // Live Platform Operations</span>
+          <span>OweUs Master Control // Live Platform Operations</span>
         </div>
         <div className="flex items-center gap-4">
           <span className="hidden sm:inline bg-white px-2 py-0.5 border border-black">

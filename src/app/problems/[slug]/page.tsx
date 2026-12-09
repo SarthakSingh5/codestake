@@ -19,11 +19,11 @@ export async function generateMetadata({
     .single();
 
   if (!problem) {
-    return { title: "Problem Not Found — CodeStake" };
+    return { title: "Problem Not Found — OweUs" };
   }
 
   return {
-    title: `${problem.title} — CodeStake`,
+    title: `${problem.title} — OweUs`,
     description: problem.description.slice(0, 160),
   };
 }

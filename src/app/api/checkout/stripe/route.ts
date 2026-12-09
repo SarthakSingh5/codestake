@@ -29,7 +29,7 @@ export async function POST(req: Request) {
       apiVersion: '2025-01-27.acacia' as any, // fallback for newest types
     });
 
-    const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_SITE_URL || 'https://codestake-zeta.vercel.app';
+    const origin = req.headers.get('origin') || process.env.NEXT_PUBLIC_SITE_URL || 'https://oweus.vercel.app';
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -38,7 +38,7 @@ export async function POST(req: Request) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: 'CodeStake Wallet Deposit',
+              name: 'OweUs Wallet Deposit',
               description: `Deposit $${(amountCents / 100).toFixed(2)} USD`,
             },
             unit_amount: finalAmountCents,

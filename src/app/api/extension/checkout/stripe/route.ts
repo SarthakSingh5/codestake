@@ -41,7 +41,7 @@ export async function POST(req: Request) {
           price_data: {
             currency: 'usd',
             product_data: {
-              name: 'CodeStake Debt Settlement',
+              name: 'OweUs Debt Settlement',
               description: 'Clear your negative balance to return to the arena.',
             },
             unit_amount: Math.max(50, amountCents),
@@ -56,8 +56,8 @@ export async function POST(req: Request) {
         baseAmountCents: Math.max(50, amountCents).toString(),
       },
       // Since they are in the extension, we can redirect them to a generic success page on our domain
-      success_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://codestake-zeta.vercel.app'}/payment-success`,
-      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://codestake-zeta.vercel.app'}/ledger?canceled=true`,
+      success_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://oweus.vercel.app'}/payment-success`,
+      cancel_url: `${process.env.NEXT_PUBLIC_SITE_URL || 'https://oweus.vercel.app'}/ledger?canceled=true`,
     });
 
     return NextResponse.json({ url: session.url }, { headers: corsHeaders });

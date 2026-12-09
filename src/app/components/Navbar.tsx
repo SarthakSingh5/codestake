@@ -33,9 +33,9 @@ export default async function Navbar() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
             <Link href="/" className="flex items-center gap-2 group bg-white border-4 border-black px-3 py-1 shadow-[4px_4px_0_0_#000] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0_0_#000] transition-all">
-              <span className="text-xl font-black uppercase tracking-tighter text-black">CodeStake</span>
+              <span className="text-xl font-black tracking-tighter text-black">OweUs</span>
             </Link>
-            
+
             <div className="hidden md:block">
               <div className="flex items-center space-x-2">
                 <Link
@@ -60,7 +60,7 @@ export default async function Navbar() {
               </div>
             </div>
           </div>
-          
+
           <div className="flex items-center gap-6">
             {user && (
               <form

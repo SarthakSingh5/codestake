@@ -4,7 +4,7 @@ import Link from "next/link";
 import { deleteProblem, togglePublish } from "./actions";
 
 export const metadata = {
-  title: "Manage Problems — CodeStake",
+  title: "Manage Problems — OweUs",
   description: "Admin problem management dashboard",
 };
 

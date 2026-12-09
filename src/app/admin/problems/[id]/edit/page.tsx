@@ -3,7 +3,7 @@ import { redirect, notFound } from "next/navigation";
 import ProblemForm from "../../components/ProblemForm";
 
 export const metadata = {
-  title: "Edit Problem — CodeStake",
+  title: "Edit Problem — OweUs",
   description: "Edit a coding problem",
 };
 

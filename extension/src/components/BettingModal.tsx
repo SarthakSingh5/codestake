@@ -212,7 +212,7 @@ export function BettingModal({
       <div className="fixed inset-0 z-[99999] bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center font-sans">
         <div className="w-16 h-16 border-4 border-black border-t-[#00ff66] rounded-full animate-spin mb-4 shadow-[4px_4px_0_0_#000]"></div>
         <div className="text-black font-mono tracking-widest text-xs font-black uppercase bg-[#00ff66] px-2 py-1 border-2 border-black shadow-[2px_2px_0_0_#000]">
-          Loading CodeStake...
+          Loading OweUs...
         </div>
       </div>
     );
@@ -407,7 +407,7 @@ export function BettingModal({
                   Awaiting Payment...
                 </p>
                 <p className="text-xs text-black/80 font-bold mb-4">
-                  Complete UPI, card, or netbanking payment in the open Razorpay tab. CodeStake will unlock automatically.
+                  Complete UPI, card, or netbanking payment in the open Razorpay tab. OweUs will unlock automatically.
                 </p>
 
                 <div className="space-y-2">
