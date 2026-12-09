@@ -151,7 +151,7 @@ export default async function Home() {
               Pay Only If You Fail
             </h3>
             <p className="text-sm font-medium text-neutral-800 leading-relaxed">
-              If you fail a challenge deadline, your user-selected accountability fee is logged on your Debt Ledger for voluntary settlement via Stripe or Razorpay.
+              If you fail a challenge deadline, your user-selected accountability fee is logged on your Debt Ledger for voluntary settlement via Razorpay.
             </p>
           </div>
         </div>

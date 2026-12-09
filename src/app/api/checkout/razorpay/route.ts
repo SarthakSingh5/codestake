@@ -1,60 +1,43 @@
-import { NextResponse } from 'next/server';
-import Razorpay from 'razorpay';
-import { createSupabaseServerClient } from '@/lib/supabase/server-client';
+import { NextResponse } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase/server-client";
+import { detectCountryCode, getCurrencyForCountry } from "@/lib/currency";
+import { createRazorpayOrderForUser } from "@/lib/razorpay";
 
 export async function POST(req: Request) {
   try {
     const supabase = await createSupabaseServerClient();
-    const { data: { user } } = await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
 
     if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { amountCents } = await req.json();
+    const { amountCents, timeZone } = await req.json();
 
-    if (!amountCents || amountCents <= 0) {
-      return NextResponse.json({ error: 'Invalid amount' }, { status: 400 });
+    if (!amountCents || Number(amountCents) <= 0) {
+      return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
     }
 
-    // Pure USD Architecture: amountCents is ALWAYS in USD Cents.
-    // Standard Razorpay (India) requires INR.
-    // 1 USD = 84 INR (Approx). So 1 USD Cent = 84 INR Paise.
-    const usdToInrRate = 84; 
-    const baseInrPaise = amountCents * usdToInrRate;
+    const countryCode = detectCountryCode(req, typeof timeZone === "string" ? timeZone : undefined);
+    const targetCurrency = getCurrencyForCountry(countryCode);
 
-    // Exact debt amount: user pays 100% of debt, no extra fees added
-    const finalAmountCents = baseInrPaise;
-
-    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-      return NextResponse.json({ error: 'Razorpay not configured on server' }, { status: 500 });
-    }
-
-    const razorpay = new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID,
-      key_secret: process.env.RAZORPAY_KEY_SECRET,
+    const orderPayload = await createRazorpayOrderForUser({
+      userId: user.id,
+      amountCents: Number(amountCents),
+      receiptPrefix: "receipt_codestake",
+      targetCurrency,
     });
-
-    const options = {
-      amount: finalAmountCents, // Razorpay expects paise (cents)
-      currency: "INR",
-      receipt: `receipt_codestake_${Date.now()}`,
-      notes: {
-        userId: user.id,
-        baseAmountCents: amountCents.toString(), // Webhook uses this to credit exact amount
-      }
-    };
-
-    const order = await razorpay.orders.create(options);
 
     return NextResponse.json({
-      orderId: order.id,
-      amount: order.amount,
-      currency: order.currency,
-      keyId: process.env.RAZORPAY_KEY_ID, // Required by frontend SDK
+      ...orderPayload,
+      countryCode,
+      userEmail: user.email ?? undefined,
     });
-  } catch (error: any) {
-    console.error('Razorpay Order Error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to create order' }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to create order";
+    console.error("Razorpay Order Error:", error);
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

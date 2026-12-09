@@ -63,7 +63,6 @@ export function BettingModal({
 
   // Checkout State
   const [checkoutMode, setCheckoutMode] = useState<'none' | 'awaiting_payment'>('none');
-  const [isCheckoutLoading, setIsCheckoutLoading] = useState(false);
   const [isDebtPaidFlash, setIsDebtPaidFlash] = useState(false);
 
   // Keep view in sync when entering or clearing debt
@@ -197,29 +196,15 @@ export function BettingModal({
     );
   }
 
-  const handleStripeCheckout = () => {
-    setIsCheckoutLoading(true);
-    chrome.runtime.sendMessage(
-      {
-        action: 'fetch_api',
-        url: `${API_BASE_URL}/api/extension/checkout/stripe`,
-        options: {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ userId, amountCents: Math.abs(walletBalance!) })
-        }
-      },
-      (res) => {
-        setIsCheckoutLoading(false);
-        if (res?.data?.url) {
-          window.open(res.data.url, '_blank');
-          setCheckoutMode('awaiting_payment');
-        } else {
-          const detail = res?.data?.error || res?.error || `Make sure the server is accessible at ${API_BASE_URL}.`;
-          alert('Failed to initialize Stripe checkout: ' + detail);
-        }
-      }
-    );
+  const razorpayCheckoutUrl =
+    userId && walletBalance !== null && walletBalance < 0
+      ? `${API_BASE_URL}/ledger/embed?userId=${encodeURIComponent(userId)}&amount=${Math.abs(walletBalance)}`
+      : `${API_BASE_URL}/ledger`;
+
+  const handleRazorpayCheckout = () => {
+    if (!userId || walletBalance === null || walletBalance >= 0) return;
+    window.open(razorpayCheckoutUrl, '_blank');
+    setCheckoutMode('awaiting_payment');
   };
 
   if (walletBalance === null) {
@@ -321,7 +306,7 @@ export function BettingModal({
     <div className="fixed inset-0 z-[99999] bg-white/90 backdrop-blur-sm flex items-center justify-center font-sans p-4">
       <div className="nb-box p-6 max-w-md w-full relative overflow-hidden animate-in zoom-in-95 duration-200">
         <div className={`absolute top-0 left-0 w-full h-2 ${walletBalance !== null && walletBalance < 0 && view === 'debt' ? 'bg-[#ff3333]' : 'bg-black'} border-b-4 border-black`} />
-        
+
         {/* Close Modal Button */}
         <button
           onClick={() => setUiState(activeSessionId ? 'TRACKING' : 'MINIMIZED')}
@@ -364,22 +349,20 @@ export function BettingModal({
             {walletBalance !== null && walletBalance < 0 ? (
               <button
                 onClick={() => setView('debt')}
-                className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${
-                  view === 'debt'
+                className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${view === 'debt'
                     ? 'bg-[#ff3333] border-black shadow-[2px_2px_0_0_#000] text-white'
                     : 'text-black hover:bg-black/5'
-                }`}
+                  }`}
               >
                 💀 Pay Debt
               </button>
             ) : (
               <button
                 onClick={() => setView('main')}
-                className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${
-                  view === 'main'
+                className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${view === 'main'
                     ? 'bg-[#00ff66] border-black shadow-[2px_2px_0_0_#000] text-black'
                     : 'text-black hover:bg-black/5'
-                }`}
+                  }`}
               >
                 Forge Pact
               </button>
@@ -390,11 +373,10 @@ export function BettingModal({
                 setView('active_sessions');
                 fetchActiveData();
               }}
-              className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${
-                view === 'active_sessions'
+              className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${view === 'active_sessions'
                   ? 'bg-[#ffcc00] border-black shadow-[2px_2px_0_0_#000] text-black'
                   : 'text-black hover:bg-black/5'
-              }`}
+                }`}
             >
               {`Active Pacts ${activeContracts.length + activeSessions.length > 0 ? `(${activeContracts.length + activeSessions.length})` : ''}`}
             </button>
@@ -425,7 +407,7 @@ export function BettingModal({
                   Awaiting Payment...
                 </p>
                 <p className="text-xs text-black/80 font-bold mb-4">
-                  Complete card payment in the open Stripe tab. CodeStake will unlock automatically.
+                  Complete UPI, card, or netbanking payment in the open Razorpay tab. CodeStake will unlock automatically.
                 </p>
 
                 <div className="space-y-2">
@@ -435,6 +417,14 @@ export function BettingModal({
                   >
                     <span>Check Status Now ⚡</span>
                   </button>
+                  <a
+                    href={razorpayCheckoutUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="nb-btn w-full py-2 text-xs uppercase tracking-wider bg-white block text-center"
+                  >
+                    Re-Open Razorpay Tab ↗
+                  </a>
                   <button
                     onClick={() => setCheckoutMode('none')}
                     className="nb-btn w-full py-2 text-xs uppercase tracking-wider bg-white"
@@ -451,24 +441,21 @@ export function BettingModal({
                   </p>
                 </div>
 
-                <div className="bg-white border-4 border-black p-4 mb-5 flex justify-between items-center text-sm shadow-[4px_4px_0_0_#000]">
-                  <span className="text-black uppercase tracking-widest text-xs font-black">Penalty Due</span>
-                  <span className="text-black font-mono font-black text-2xl">${(Math.abs(walletBalance || 0) / 100).toFixed(2)}</span>
+                <div className="bg-white border-4 border-black p-4 mb-5 shadow-[4px_4px_0_0_#000]">
+                  <div className="flex justify-between items-center text-sm">
+                    <span className="text-black uppercase tracking-widest text-xs font-black">Penalty Due</span>
+                    <span className="text-black font-mono font-black text-2xl">${(Math.abs(walletBalance || 0) / 100).toFixed(2)}</span>
+                  </div>
+                  <div className="text-right text-[10px] font-bold text-black/60 mt-1">
+                    Charged in your local currency at live FX rate via Razorpay
+                  </div>
                 </div>
 
                 <button
-                  onClick={handleStripeCheckout}
-                  disabled={isCheckoutLoading}
-                  className="nb-btn nb-btn-danger w-full py-3.5 px-4 mb-3 tracking-[0.2em] text-base text-white disabled:opacity-50 flex items-center justify-center gap-2"
+                  onClick={handleRazorpayCheckout}
+                  className="nb-btn nb-btn-danger w-full py-3.5 px-4 mb-3 tracking-[0.15em] text-base text-white flex items-center justify-center gap-2"
                 >
-                  {isCheckoutLoading ? (
-                    <>
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent animate-spin rounded-full" />
-                      <span>OPENING STRIPE...</span>
-                    </>
-                  ) : (
-                    <span>PAY DEBT (STRIPE)</span>
-                  )}
+                  <span>PAY DEBT (RAZORPAY)</span>
                 </button>
 
                 <div className="text-center mb-4">
@@ -519,15 +506,13 @@ export function BettingModal({
                         }
                       }}
                       disabled={isDebtStrictLocked}
-                      className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer border-2 border-black transition-colors duration-200 ease-in-out shadow-[2px_2px_0_0_#000] ${
-                        isDebtStrictLocked || strictMode ? 'bg-[#00ff66]' : 'bg-gray-200'
-                      } ${isDebtStrictLocked ? 'cursor-not-allowed opacity-90' : 'hover:-translate-y-0.5 active:translate-y-0'}`}
+                      className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer border-2 border-black transition-colors duration-200 ease-in-out shadow-[2px_2px_0_0_#000] ${isDebtStrictLocked || strictMode ? 'bg-[#00ff66]' : 'bg-gray-200'
+                        } ${isDebtStrictLocked ? 'cursor-not-allowed opacity-90' : 'hover:-translate-y-0.5 active:translate-y-0'}`}
                       title={isDebtStrictLocked ? "Strict Mode is locked ON while another challenge is active" : "Toggle Interview Strict Mode"}
                     >
                       <span
-                        className={`pointer-events-none inline-block h-5 w-5 transform border-2 border-black bg-white shadow-[1px_1px_0_0_#000] transition duration-200 ease-in-out mt-0.5 ${
-                          isDebtStrictLocked || strictMode ? 'translate-x-5' : 'translate-x-0.5'
-                        }`}
+                        className={`pointer-events-none inline-block h-5 w-5 transform border-2 border-black bg-white shadow-[1px_1px_0_0_#000] transition duration-200 ease-in-out mt-0.5 ${isDebtStrictLocked || strictMode ? 'translate-x-5' : 'translate-x-0.5'
+                          }`}
                       />
                     </button>
                   </div>
@@ -696,15 +681,13 @@ export function BettingModal({
                     }
                   }}
                   disabled={hasActiveMoneyStake}
-                  className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer border-2 border-black transition-colors duration-200 ease-in-out shadow-[2px_2px_0_0_#000] ${
-                    isAntiCheatActive ? 'bg-[#00ff66]' : 'bg-gray-200'
-                  } ${hasActiveMoneyStake ? 'cursor-not-allowed opacity-90' : 'hover:-translate-y-0.5 active:translate-y-0'}`}
+                  className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer border-2 border-black transition-colors duration-200 ease-in-out shadow-[2px_2px_0_0_#000] ${isAntiCheatActive ? 'bg-[#00ff66]' : 'bg-gray-200'
+                    } ${hasActiveMoneyStake ? 'cursor-not-allowed opacity-90' : 'hover:-translate-y-0.5 active:translate-y-0'}`}
                   title={hasActiveMoneyStake ? "Anti-Cheat is locked ON while stakes are active" : "Toggle Interview Strict Mode"}
                 >
                   <span
-                    className={`pointer-events-none inline-block h-5 w-5 transform border-2 border-black bg-white shadow-[1px_1px_0_0_#000] transition duration-200 ease-in-out mt-0.5 ${
-                      isAntiCheatActive ? 'translate-x-5' : 'translate-x-0.5'
-                    }`}
+                    className={`pointer-events-none inline-block h-5 w-5 transform border-2 border-black bg-white shadow-[1px_1px_0_0_#000] transition duration-200 ease-in-out mt-0.5 ${isAntiCheatActive ? 'translate-x-5' : 'translate-x-0.5'
+                      }`}
                   />
                 </button>
               </div>

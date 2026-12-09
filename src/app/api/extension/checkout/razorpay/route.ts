@@ -1,8 +1,8 @@
-import { NextResponse } from 'next/server';
-import Razorpay from 'razorpay';
-import { createSupabaseAdminClient } from '@/lib/supabase/admin-client';
+import { NextResponse } from "next/server";
+import { detectCountryCode, getCurrencyForCountry } from "@/lib/currency";
+import { createRazorpayOrderForUser } from "@/lib/razorpay";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -16,53 +16,36 @@ export async function OPTIONS() {
 
 export async function POST(req: Request) {
   try {
-    const { userId, amountCents } = await req.json();
+    const { userId, amountCents, timeZone } = await req.json();
 
-    if (!userId) {
-      return NextResponse.json({ error: 'Missing userId' }, { status: 400, headers: corsHeaders });
+    if (!userId || typeof userId !== "string") {
+      return NextResponse.json({ error: "Missing userId" }, { status: 400, headers: corsHeaders });
     }
 
-    if (!amountCents || amountCents <= 0) {
-      return NextResponse.json({ error: 'Invalid amount' }, { status: 400, headers: corsHeaders });
+    if (!amountCents || Number(amountCents) <= 0) {
+      return NextResponse.json({ error: "Invalid amount" }, { status: 400, headers: corsHeaders });
     }
 
-    // Pure USD Architecture: amountCents is ALWAYS in USD Cents.
-    // 1 USD = 84 INR (Approx). So 1 USD Cent = 84 INR Paise.
-    const usdToInrRate = 84; 
-    const baseInrPaise = amountCents * usdToInrRate;
+    const countryCode = detectCountryCode(req, typeof timeZone === "string" ? timeZone : undefined);
+    const targetCurrency = getCurrencyForCountry(countryCode);
 
-    // Exact debt amount: user pays 100% of debt, no extra fees added
-    const finalAmountCents = baseInrPaise;
-
-    if (!process.env.RAZORPAY_KEY_ID || !process.env.RAZORPAY_KEY_SECRET) {
-      return NextResponse.json({ error: 'Razorpay not configured on server' }, { status: 500, headers: corsHeaders });
-    }
-
-    const razorpay = new Razorpay({
-      key_id: process.env.RAZORPAY_KEY_ID,
-      key_secret: process.env.RAZORPAY_KEY_SECRET,
+    const orderPayload = await createRazorpayOrderForUser({
+      userId,
+      amountCents: Number(amountCents),
+      receiptPrefix: "receipt_cs_ext",
+      targetCurrency,
     });
 
-    const options = {
-      amount: finalAmountCents, // Razorpay expects paise (cents)
-      currency: "INR",
-      receipt: `receipt_cs_ext_${Date.now()}`,
-      notes: {
-        userId: userId,
-        baseAmountCents: amountCents.toString(), // Webhook uses this to credit exact amount
-      }
-    };
-
-    const order = await razorpay.orders.create(options);
-
-    return NextResponse.json({
-      orderId: order.id,
-      amount: order.amount,
-      currency: order.currency,
-      keyId: process.env.RAZORPAY_KEY_ID, 
-    }, { headers: corsHeaders });
-  } catch (error: any) {
-    console.error('Extension Razorpay Order Error:', error);
-    return NextResponse.json({ error: error.message || 'Failed to create order' }, { status: 500, headers: corsHeaders });
+    return NextResponse.json(
+      {
+        ...orderPayload,
+        countryCode,
+      },
+      { headers: corsHeaders }
+    );
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Failed to create order";
+    console.error("Extension Razorpay Order Error:", error);
+    return NextResponse.json({ error: message }, { status: 500, headers: corsHeaders });
   }
 }

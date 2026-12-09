@@ -1,75 +1,49 @@
-import { NextResponse } from 'next/server';
-import crypto from 'crypto';
-import { createSupabaseAdminClient } from '@/lib/supabase/admin-client';
+import { NextResponse } from "next/server";
+import { settleRazorpayPayment, verifyRazorpayWebhookSignature } from "@/lib/razorpay";
 
 export async function POST(req: Request) {
   try {
     const textBody = await req.text();
-    const signature = req.headers.get('x-razorpay-signature');
+    const signature = req.headers.get("x-razorpay-signature");
 
     if (!signature || !process.env.RAZORPAY_WEBHOOK_SECRET) {
-      return NextResponse.json({ error: 'Invalid signature or missing secret' }, { status: 400 });
+      return NextResponse.json({ error: "Invalid signature or missing secret" }, { status: 400 });
     }
 
-    const expectedSignature = crypto
-      .createHmac('sha256', process.env.RAZORPAY_WEBHOOK_SECRET)
-      .update(textBody)
-      .digest('hex');
-
-    if (expectedSignature !== signature) {
-      return NextResponse.json({ error: 'Invalid signature' }, { status: 400 });
+    if (!verifyRazorpayWebhookSignature(textBody, signature)) {
+      return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
     }
 
     const payload = JSON.parse(textBody);
-    
-    // We only care about successful payments
-    if (payload.event === 'payment.captured') {
-      const payment = payload.payload.payment.entity;
-      const userId = payment.notes?.userId;
-      const baseAmountCentsStr = payment.notes?.baseAmountCents;
 
-      if (!userId || !baseAmountCentsStr) {
-        return NextResponse.json({ error: 'Missing metadata notes' }, { status: 400 });
+    if (payload.event === "payment.captured" || payload.event === "order.paid") {
+      const payment = payload.payload?.payment?.entity;
+      const order = payload.payload?.order?.entity;
+
+      const userId = payment?.notes?.userId ?? order?.notes?.userId;
+      const baseAmountCentsStr =
+        payment?.notes?.baseAmountCents ?? order?.notes?.baseAmountCents;
+
+      if (!payment?.id || !userId || !baseAmountCentsStr) {
+        return NextResponse.json({ error: "Missing metadata notes" }, { status: 400 });
       }
 
-      const baseAmountCents = parseInt(baseAmountCentsStr, 10);
-
-      const adminClient = createSupabaseAdminClient();
-
-      // Ensure we haven't processed this payment already (idempotency)
-      const { data: existingTx } = await adminClient
-        .from('transactions')
-        .select('id')
-        .eq('reference_id', payment.id)
-        .single();
-
-      if (existingTx) {
-        return NextResponse.json({ received: true }); // Already processed
+      const baseAmountCents = parseInt(String(baseAmountCentsStr), 10);
+      if (!Number.isFinite(baseAmountCents) || baseAmountCents <= 0) {
+        return NextResponse.json({ error: "Invalid metadata amount" }, { status: 400 });
       }
 
-      // Add balance via the secure Atomic SQL RPC
-      const { data: addSuccess, error: rpcError } = await adminClient.rpc('add_wallet_balance', {
-        p_user_id: userId,
-        p_amount: baseAmountCents
-      });
-
-      if (rpcError || !addSuccess) {
-        console.error("Critical: Failed to add wallet balance from Razorpay webhook", rpcError);
-        return NextResponse.json({ error: 'Database update failed' }, { status: 500 });
-      }
-
-      // Log the transaction so it can't be processed again
-      await adminClient.from("transactions").insert({
-        user_id: userId,
-        amount_cents: baseAmountCents,
-        type: "deposit",
-        reference_id: payment.id
+      await settleRazorpayPayment({
+        userId: String(userId),
+        paymentId: String(payment.id),
+        amountCents: baseAmountCents,
       });
     }
 
     return NextResponse.json({ received: true });
-  } catch (error: any) {
-    console.error('Razorpay Webhook Error:', error);
-    return NextResponse.json({ error: error.message }, { status: 500 });
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : "Webhook processing failed";
+    console.error("Razorpay Webhook Error:", error);
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

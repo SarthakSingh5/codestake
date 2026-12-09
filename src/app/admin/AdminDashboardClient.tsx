@@ -325,7 +325,7 @@ export default function AdminDashboardClient({
               <span className="font-mono text-3xl font-black text-black">
                 ${(totalSettledCents / 100).toFixed(0)}
               </span>
-              <span className="text-[11px] font-bold text-gray-500">Stripe / Web</span>
+              <span className="text-[11px] font-bold text-gray-500">Razorpay / Web</span>
             </div>
           </div>
 

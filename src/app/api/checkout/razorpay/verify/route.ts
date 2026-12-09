@@ -1,9 +1,12 @@
-import { NextResponse } from 'next/server';
-import crypto from 'crypto';
-import { createSupabaseAdminClient } from '@/lib/supabase/admin-client';
-import { createSupabaseServerClient } from '@/lib/supabase/server-client';
+import { NextResponse } from "next/server";
+import { createSupabaseServerClient } from "@/lib/supabase/server-client";
+import {
+  createRazorpayClient,
+  settleRazorpayPayment,
+  verifyRazorpayPaymentSignature,
+} from "@/lib/razorpay";
 
-export const dynamic = 'force-dynamic';
+export const dynamic = "force-dynamic";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -25,79 +28,89 @@ export async function POST(req: Request) {
       amountCents,
     } = body;
 
-    let targetUserId = body.userId;
+    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
+      return NextResponse.json(
+        { error: "Missing payment verification parameters" },
+        { status: 400, headers: corsHeaders }
+      );
+    }
 
-    // Fall back to server session if userId was not directly supplied in body
+    if (!process.env.RAZORPAY_KEY_SECRET || !process.env.RAZORPAY_KEY_ID) {
+      return NextResponse.json(
+        { error: "Razorpay not configured on server" },
+        { status: 500, headers: corsHeaders }
+      );
+    }
+
+    if (!verifyRazorpayPaymentSignature(razorpay_order_id, razorpay_payment_id, razorpay_signature)) {
+      return NextResponse.json(
+        { error: "Invalid payment signature" },
+        { status: 400, headers: corsHeaders }
+      );
+    }
+
+    // Fetch authoritative order metadata from Razorpay so client cannot tamper with userId or credit amount.
+    const razorpay = createRazorpayClient();
+    const order = await razorpay.orders.fetch(razorpay_order_id);
+    const notes = order?.notes as Record<string, string | number> | undefined;
+    const orderUserId = notes?.userId ? String(notes.userId) : null;
+    const orderAmountCents = notes?.baseAmountCents
+      ? parseInt(String(notes.baseAmountCents), 10)
+      : 0;
+
+    let targetUserId: string | null = orderUserId || body.userId || null;
+
+    if (orderUserId && body.userId && orderUserId !== body.userId) {
+      return NextResponse.json(
+        { error: "Order ownership mismatch" },
+        { status: 403, headers: corsHeaders }
+      );
+    }
+
+    // Fall back to server session if userId was not attached in order notes or body.
     if (!targetUserId) {
       try {
         const supabase = await createSupabaseServerClient();
-        const { data: { user } } = await supabase.auth.getUser();
+        const {
+          data: { user },
+        } = await supabase.auth.getUser();
         if (user) {
           targetUserId = user.id;
         }
-      } catch {}
+      } catch {
+        // Ignore session fallback errors for extension requests
+      }
     }
 
     if (!targetUserId) {
-      return NextResponse.json({ error: 'Missing userId' }, { status: 400, headers: corsHeaders });
+      return NextResponse.json({ error: "Missing userId" }, { status: 400, headers: corsHeaders });
     }
 
-    if (!razorpay_order_id || !razorpay_payment_id || !razorpay_signature) {
-      return NextResponse.json({ error: 'Missing payment verification parameters' }, { status: 400, headers: corsHeaders });
+    const creditAmount =
+      orderAmountCents > 0
+        ? orderAmountCents
+        : parseInt(String(amountCents || "0"), 10);
+
+    if (!Number.isFinite(creditAmount) || creditAmount <= 0) {
+      return NextResponse.json({ error: "Invalid credit amount" }, { status: 400, headers: corsHeaders });
     }
 
-    const secret = process.env.RAZORPAY_KEY_SECRET;
-    if (!secret) {
-      return NextResponse.json({ error: 'Razorpay secret not configured' }, { status: 500, headers: corsHeaders });
-    }
+    const result = await settleRazorpayPayment({
+      userId: targetUserId,
+      paymentId: razorpay_payment_id,
+      amountCents: creditAmount,
+    });
 
-    // Cryptographic signature check: SHA256(order_id + "|" + payment_id, secret)
-    const generatedSignature = crypto
-      .createHmac('sha256', secret)
-      .update(`${razorpay_order_id}|${razorpay_payment_id}`)
-      .digest('hex');
-
-    if (generatedSignature !== razorpay_signature) {
-      return NextResponse.json({ error: 'Invalid payment signature' }, { status: 400, headers: corsHeaders });
-    }
-
-    const adminClient = createSupabaseAdminClient();
-
-    // Idempotency: Check if this payment was already recorded (e.g. by webhook)
-    const { data: existingTx } = await adminClient
-      .from('transactions')
-      .select('id')
-      .eq('reference_id', razorpay_payment_id)
-      .maybeSingle();
-
-    if (existingTx) {
-      return NextResponse.json({ success: true, message: 'Already processed' }, { headers: corsHeaders });
-    }
-
-    const creditAmount = parseInt(amountCents?.toString() || '0', 10);
-    if (creditAmount > 0) {
-      const { error: rpcError } = await adminClient.rpc('add_wallet_balance', {
-        p_user_id: targetUserId,
-        p_amount: creditAmount,
-      });
-
-      if (rpcError) {
-        console.error("Critical: Failed to credit wallet balance after Razorpay verification", rpcError);
-        return NextResponse.json({ error: 'Database update failed' }, { status: 500, headers: corsHeaders });
-      }
-
-      await adminClient.from('transactions').insert({
-        user_id: targetUserId,
-        amount_cents: creditAmount,
-        type: 'deposit',
-        reference_id: razorpay_payment_id,
-      });
-    }
-
-    return NextResponse.json({ success: true }, { headers: corsHeaders });
-  } catch (err: any) {
-    console.error('Razorpay verification error:', err);
-    return NextResponse.json({ error: err.message || 'Internal error' }, { status: 500, headers: corsHeaders });
+    return NextResponse.json(
+      {
+        success: true,
+        alreadyProcessed: result.alreadyProcessed,
+      },
+      { headers: corsHeaders }
+    );
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : "Internal error";
+    console.error("Razorpay verification error:", err);
+    return NextResponse.json({ error: message }, { status: 500, headers: corsHeaders });
   }
 }
-

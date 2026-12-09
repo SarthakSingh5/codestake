@@ -50,7 +50,7 @@ const MODAL_CARDS: ScreenshotItem[] = [
     badgeClass: "bg-[#ff3333] text-white",
     title: "Debt Settlement Modal",
     description:
-      "Review any missed-challenge tab transparently, settle via Stripe or Ledger, or keep practicing in free Strict Mode.",
+      "Review any missed-challenge tab transparently, settle via Razorpay or Ledger, or keep practicing in free Strict Mode.",
   },
 ];
 

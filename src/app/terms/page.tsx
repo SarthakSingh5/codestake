@@ -65,7 +65,7 @@ export default function UnifiedPoliciesPage() {
               <li><strong>Victory:</strong> Achieving an &ldquo;Accepted&rdquo; verdict on LeetCode and completing the challenge resolves it successfully at $0.00 fee.</li>
               <li><strong>Defeat &amp; Debt:</strong> If you fail the challenge, your self-selected forfeiture penalty is recorded as an outstanding balance on your account&rsquo;s Debt Ledger.</li>
               <li><strong>Preventative Anti-Cheat:</strong> Browser extension anti-cheat mechanisms (such as clipboard restrictions and boilerplate resets) function exclusively as preventative interview simulation controls to deter external code insertion. Anti-cheat events do not trigger challenge forfeiture or debt penalties.</li>
-              <li><strong>Debt Settlement:</strong> Outstanding debt must be cleared via our integrated payment processor (Stripe or Razorpay) to restore account standing and unlock future challenges.</li>
+              <li><strong>Debt Settlement:</strong> Outstanding debt must be cleared via our integrated payment processor (Razorpay) to restore account standing and unlock future challenges.</li>
             </ul>
 
             <p>
@@ -97,7 +97,7 @@ export default function UnifiedPoliciesPage() {
             </ul>
 
             <p>
-              <strong>Data Protection:</strong> We do not track or access any website outside of <code>leetcode.com</code>. We do not record keystrokes. We do not store credit or debit card numbers; all payments are processed directly by PCI-DSS compliant third parties (Stripe &amp; Razorpay). We do not sell or distribute personal data.
+              <strong>Data Protection:</strong> We do not track or access any website outside of <code>leetcode.com</code>. We do not record keystrokes. We do not store credit or debit card numbers; all payments are processed directly by our PCI-DSS compliant payment partner (Razorpay). We do not sell or distribute personal data.
             </p>
           </section>
 
@@ -111,7 +111,7 @@ export default function UnifiedPoliciesPage() {
               CodeStake charges $0 upfront to enter challenges. Users who complete their challenge successfully pay $0.00.
             </p>
             <p>
-              Payments made through Stripe or Razorpay represent the voluntary settlement of incurred forfeiture debt for verification and tracking services that have already been rendered in full. Consequently, voluntary debt settlements are final and non-refundable.
+              Payments made through Razorpay represent the voluntary settlement of incurred forfeiture debt for verification and tracking services that have already been rendered in full. Consequently, voluntary debt settlements are final and non-refundable.
             </p>
             <p>
               If a verified platform technical malfunction caused an incorrect verdict, contact support via email or WhatsApp with your account details and LeetCode submission evidence for review.
