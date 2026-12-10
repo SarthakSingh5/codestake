@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import AuthForm from "../components/AuthForm";
 
 export const metadata = {
-  title: "Log in — OweUs",
-  description: "Log in to your OweUs account",
+  title: "Log in — StrictCode",
+  description: "Log in to your StrictCode account",
 };
 
 export default function LoginPage() {

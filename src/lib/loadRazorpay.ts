@@ -78,7 +78,7 @@ export function loadRazorpay(): Promise<boolean> {
   });
 }
 
-/** Opens the Razorpay Standard Checkout modal with OweUs branding. */
+/** Opens the Razorpay Standard Checkout modal with StrictCode branding. */
 export function openRazorpayModal({
   keyId,
   amount,
@@ -106,12 +106,12 @@ export function openRazorpayModal({
     key: keyId,
     amount,
     currency,
-    name: "OweUs",
+    name: "StrictCode",
     description,
     order_id: orderId,
     handler: onSuccess,
     prefill: {
-      name: "OweUs User",
+      name: "StrictCode User",
       ...(prefillEmail ? { email: prefillEmail } : {}),
     },
     theme: {

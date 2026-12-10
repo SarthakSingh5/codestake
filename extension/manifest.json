@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "OweUs - Hardcore LeetCode",
+  "name": "StrictCode - Hardcore LeetCode",
   "version": "1.0.0",
   "description": "Strict interview simulation, timed coding challenges, and accountability tracking on LeetCode.",
   "icons": {
@@ -10,7 +10,7 @@
     "128": "icons/icon128.png"
   },
   "action": {
-    "default_title": "OweUs",
+    "default_title": "StrictCode",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
@@ -25,7 +25,7 @@
     },
     {
       "matches": [
-        "https://oweus.vercel.app/*",
+        "https://strictcode.vercel.app/*",
         "http://localhost/*",
         "http://127.0.0.1/*"
       ],
@@ -41,13 +41,13 @@
     "activeTab"
   ],
   "host_permissions": [
-    "https://oweus.vercel.app/*",
+    "https://strictcode.vercel.app/*",
     "http://localhost/*",
     "http://127.0.0.1/*"
   ],
   "externally_connectable": {
     "matches": [
-      "https://oweus.vercel.app/*",
+      "https://strictcode.vercel.app/*",
       "http://localhost/*",
       "http://127.0.0.1/*"
     ]

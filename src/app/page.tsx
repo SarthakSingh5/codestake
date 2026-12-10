@@ -3,7 +3,7 @@ import Link from "next/link";
 import { createSupabaseServerClient } from "@/lib/supabase/server-client";
 
 export const metadata = {
-  title: "OweUs",
+  title: "StrictCode",
   description: "Automated Algorithmic Accountability & Interview Discipline.",
 };
 
@@ -101,7 +101,7 @@ export default async function Home() {
               Transparent Accountability &amp; Pricing
             </span>
             <h2 className="text-3xl sm:text-4xl font-black uppercase tracking-tighter text-black">
-              How OweUs Works
+              How StrictCode Works
             </h2>
           </div>
           <p className="text-xs font-mono font-bold uppercase text-neutral-700">
@@ -121,7 +121,7 @@ export default async function Home() {
               Chrome Extension &amp; Strict Mode
             </h3>
             <p className="text-sm font-medium text-neutral-800 leading-relaxed">
-              Use the OweUs Chrome Extension on LeetCode to simulate interview conditions (clipboard guard and clean boilerplate) completely free.
+              Use the StrictCode Chrome Extension on LeetCode to simulate interview conditions (clipboard guard and clean boilerplate) completely free.
             </p>
           </div>
 

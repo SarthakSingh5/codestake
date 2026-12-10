@@ -5,8 +5,8 @@ import ExtensionSync from "@/app/components/ExtensionSync";
 import ScreenshotShowcase from "./ScreenshotShowcase";
 
 export const metadata = {
-  title: "Chrome Extension — OweUs",
-  description: "Connect your OweUs Chrome Extension to start accountable coding sessions on LeetCode.",
+  title: "Chrome Extension — StrictCode",
+  description: "Connect your StrictCode Chrome Extension to start accountable coding sessions on LeetCode.",
 };
 
 export default async function ExtensionPage() {
@@ -23,7 +23,7 @@ export default async function ExtensionPage() {
         <div className="text-center mb-10 flex flex-col items-center">
           <div className="inline-block bg-[#00ff66] border-4 border-black px-5 py-2.5 shadow-[6px_6px_0_0_#000] -rotate-1 mb-5">
             <h1 className="text-3xl font-black tracking-tighter text-black sm:text-5xl uppercase">
-              Take OweUs to{" "}
+              Take StrictCode to{" "}
               <span className="text-white bg-black px-2.5 py-0.5 ml-1 border-2 border-black">
                 LeetCode
               </span>
@@ -85,7 +85,7 @@ export default async function ExtensionPage() {
                   </span>
                 </div>
                 <p className="text-xs font-bold text-neutral-700 leading-relaxed">
-                  Open the LeetCode problemset, click the OweUs floating badge, and pick a free Strict Mode session or commitment challenge.
+                  Open the LeetCode problemset, click the StrictCode floating badge, and pick a free Strict Mode session or commitment challenge.
                 </p>
               </div>
             </div>
@@ -118,7 +118,7 @@ export default async function ExtensionPage() {
                 Connect Your Account
               </h2>
               <p className="text-xs sm:text-sm font-bold text-neutral-700 mb-6 leading-relaxed">
-                Sign in with Google or GitHub to link your OweUs accountability ledger with the Chrome Extension.
+                Sign in with Google or GitHub to link your StrictCode accountability ledger with the Chrome Extension.
               </p>
               <Link
                 href="/login"

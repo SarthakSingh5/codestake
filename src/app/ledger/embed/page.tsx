@@ -19,7 +19,7 @@ function EmbedContent() {
   const [convertedDisplay, setConvertedDisplay] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(() => {
     if (!rawUserId) {
-      return "Missing User ID. Please open from the OweUs Extension or Log In.";
+      return "Missing User ID. Please open from the StrictCode Extension or Log In.";
     }
     if (isNaN(parsedAmount) || parsedAmount <= 0) {
       return "No outstanding debt found ($0.00 due). Your standing is clean!";
@@ -139,7 +139,7 @@ function EmbedContent() {
       const targetUserId = customUserId || activeUserId;
 
       if (!targetUserId) {
-        setError("Missing User ID. Please open from the OweUs Extension or Log In.");
+        setError("Missing User ID. Please open from the StrictCode Extension or Log In.");
         return;
       }
 
@@ -182,7 +182,7 @@ function EmbedContent() {
         <div className="absolute top-0 left-0 w-full h-2 bg-[#ffcc00] border-b-4 border-black" />
 
         <div className="inline-block bg-[#ffcc00] border-2 border-black px-3 py-1 font-black text-xs uppercase tracking-widest shadow-[2px_2px_0_0_#000] mb-4">
-          OweUs Razorpay Checkout
+          StrictCode Razorpay Checkout
         </div>
 
         <h1 className="text-2xl font-black uppercase tracking-tight mb-2">

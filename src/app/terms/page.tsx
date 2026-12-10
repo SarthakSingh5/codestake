@@ -3,8 +3,8 @@ import Link from "next/link";
 import Navbar from "@/app/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Terms & Policies | OweUs",
-  description: "Terms of Service, Privacy Policy, Refund Policy, and Support for OweUs.",
+  title: "Terms & Policies | StrictCode",
+  description: "Terms of Service, Privacy Policy, Refund Policy, and Support for StrictCode.",
 };
 
 export default function UnifiedPoliciesPage() {
@@ -26,7 +26,7 @@ export default function UnifiedPoliciesPage() {
         {/* Header */}
         <div className="border-b-2 border-black pb-6 mb-8">
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-2">
-            OweUs Terms &amp; Policies
+            StrictCode Terms &amp; Policies
           </h1>
           <p className="text-xs font-mono text-neutral-500">
             Last Updated: November 2026 • Effective Immediately
@@ -54,7 +54,7 @@ export default function UnifiedPoliciesPage() {
             </h2>
 
             <p>
-              <strong>Platform Nature:</strong> OweUs is a skill-based behavioral commitment and accountability tool designed to assist software engineers in deliberate algorithm practice. OweUs is <strong>not</strong> a gambling service, casino, sportsbook, or game of chance. All challenges are 100% determined by personal programming skill and algorithmic correctness.
+              <strong>Platform Nature:</strong> StrictCode is a skill-based behavioral commitment and accountability tool designed to assist software engineers in deliberate algorithm practice. StrictCode is <strong>not</strong> a gambling service, casino, sportsbook, or game of chance. All challenges are 100% determined by personal programming skill and algorithmic correctness.
             </p>
 
             <p>
@@ -73,7 +73,7 @@ export default function UnifiedPoliciesPage() {
             </p>
 
             <p className="text-xs text-neutral-600 font-mono pt-2">
-              <strong>Trademark Notice:</strong> LeetCode is a registered trademark of LeetCode LLC. OweUs is an independent software tool and browser extension. OweUs is not affiliated with, endorsed by, sponsored by, or associated with LeetCode LLC.
+              <strong>Trademark Notice:</strong> LeetCode is a registered trademark of LeetCode LLC. StrictCode is an independent software tool and browser extension. StrictCode is not affiliated with, endorsed by, sponsored by, or associated with LeetCode LLC.
             </p>
           </section>
 
@@ -84,7 +84,7 @@ export default function UnifiedPoliciesPage() {
             </h2>
 
             <p>
-              <strong>Single Purpose:</strong> The OweUs Chrome Extension has a single purpose: to observe active algorithm problem URLs and code submission verdicts on <code>leetcode.com</code> in order to track and evaluate your self-imposed commitment contracts.
+              <strong>Single Purpose:</strong> The StrictCode Chrome Extension has a single purpose: to observe active algorithm problem URLs and code submission verdicts on <code>leetcode.com</code> in order to track and evaluate your self-imposed commitment contracts.
             </p>
 
             <p>
@@ -108,7 +108,7 @@ export default function UnifiedPoliciesPage() {
             </h2>
 
             <p>
-              OweUs charges $0 upfront to enter challenges. Users who complete their challenge successfully pay $0.00.
+              StrictCode charges $0 upfront to enter challenges. Users who complete their challenge successfully pay $0.00.
             </p>
             <p>
               Payments made through Razorpay represent the voluntary settlement of incurred forfeiture debt for verification and tracking services that have already been rendered in full. Consequently, voluntary debt settlements are final and non-refundable.

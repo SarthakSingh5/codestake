@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Payment Successful — OweUs",
+  title: "Payment Successful — StrictCode",
   description: "Your debt has been cleared.",
 };
 

@@ -245,7 +245,7 @@ export default function PayDebtModal({ debtAmountCents }: { debtAmountCents: num
                         <span>PROCESSING CHECKOUT...</span>
                       </>
                     ) : (
-                      <span>⚡ PAY VIA RAZORPAY (UPI / CARD)</span>
+                      <span>⚡ PAY DEBT</span>
                     )}
                   </button>
                   <p className="text-[11px] text-gray-600 font-bold uppercase tracking-wider text-center">

@@ -212,7 +212,7 @@ export function BettingModal({
       <div className="fixed inset-0 z-[99999] bg-white/90 backdrop-blur-sm flex flex-col items-center justify-center font-sans">
         <div className="w-16 h-16 border-4 border-black border-t-[#00ff66] rounded-full animate-spin mb-4 shadow-[4px_4px_0_0_#000]"></div>
         <div className="text-black font-mono tracking-widest text-xs font-black uppercase bg-[#00ff66] px-2 py-1 border-2 border-black shadow-[2px_2px_0_0_#000]">
-          Loading OweUs...
+          Loading StrictCode...
         </div>
       </div>
     );
@@ -350,8 +350,8 @@ export function BettingModal({
               <button
                 onClick={() => setView('debt')}
                 className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${view === 'debt'
-                    ? 'bg-[#ff3333] border-black shadow-[2px_2px_0_0_#000] text-white'
-                    : 'text-black hover:bg-black/5'
+                  ? 'bg-[#ff3333] border-black shadow-[2px_2px_0_0_#000] text-white'
+                  : 'text-black hover:bg-black/5'
                   }`}
               >
                 💀 Pay Debt
@@ -360,8 +360,8 @@ export function BettingModal({
               <button
                 onClick={() => setView('main')}
                 className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${view === 'main'
-                    ? 'bg-[#00ff66] border-black shadow-[2px_2px_0_0_#000] text-black'
-                    : 'text-black hover:bg-black/5'
+                  ? 'bg-[#00ff66] border-black shadow-[2px_2px_0_0_#000] text-black'
+                  : 'text-black hover:bg-black/5'
                   }`}
               >
                 Forge Pact
@@ -374,8 +374,8 @@ export function BettingModal({
                 fetchActiveData();
               }}
               className={`flex-1 py-2 text-xs font-black uppercase tracking-widest border-2 border-transparent transition ${view === 'active_sessions'
-                  ? 'bg-[#ffcc00] border-black shadow-[2px_2px_0_0_#000] text-black'
-                  : 'text-black hover:bg-black/5'
+                ? 'bg-[#ffcc00] border-black shadow-[2px_2px_0_0_#000] text-black'
+                : 'text-black hover:bg-black/5'
                 }`}
             >
               {`Active Pacts ${activeContracts.length + activeSessions.length > 0 ? `(${activeContracts.length + activeSessions.length})` : ''}`}
@@ -407,7 +407,7 @@ export function BettingModal({
                   Awaiting Payment...
                 </p>
                 <p className="text-xs text-black/80 font-bold mb-4">
-                  Complete UPI, card, or netbanking payment in the open Razorpay tab. OweUs will unlock automatically.
+                  Complete UPI, card, or netbanking payment in the open Razorpay tab. StrictCode will unlock automatically.
                 </p>
 
                 <div className="space-y-2">
@@ -455,7 +455,7 @@ export function BettingModal({
                   onClick={handleRazorpayCheckout}
                   className="nb-btn nb-btn-danger w-full py-3.5 px-4 mb-3 tracking-[0.15em] text-base text-white flex items-center justify-center gap-2"
                 >
-                  <span>PAY DEBT (RAZORPAY)</span>
+                  <span>PAY DEBT</span>
                 </button>
 
                 <div className="text-center mb-4">

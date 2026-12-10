@@ -18,7 +18,7 @@ export default function Footer() {
           {/* Brand & Copyright */}
           <div className="flex items-center gap-2">
             <span className="font-bold tracking-wider text-black">
-              OweUs
+              StrictCode
             </span>
             <span className="text-neutral-500 font-mono">
               © {new Date().getFullYear()} All rights reserved.
@@ -66,7 +66,7 @@ export default function Footer() {
 
         {/* Disclaimer */}
         <div className="mt-3 pt-3 border-t border-neutral-100 text-center md:text-left text-[11px] font-mono text-neutral-500 leading-relaxed">
-          Skill-based behavioral commitment platform • Not gambling • LeetCode is a registered trademark of LeetCode LLC (OweUs is an independent tool not affiliated with or endorsed by LeetCode LLC).
+          Skill-based behavioral commitment platform • Not gambling • LeetCode is a registered trademark of LeetCode LLC (StrictCode is an independent tool not affiliated with or endorsed by LeetCode LLC).
         </div>
       </div>
     </footer>

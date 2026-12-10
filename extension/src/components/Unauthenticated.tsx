@@ -16,7 +16,7 @@ export function Unauthenticated({ setUiState }: Props) {
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
-        <h3 className="text-sm font-black text-black tracking-wider mt-2 mb-1">OweUs Setup</h3>
+        <h3 className="text-sm font-black text-black tracking-wider mt-2 mb-1">StrictCode Setup</h3>
         <p className="text-xs font-bold text-black/70 mb-4 bg-gray-100 p-1 border-2 border-black">Please link your account to start a coding pact.</p>
         <button
           onClick={() => {

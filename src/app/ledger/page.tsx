@@ -6,7 +6,7 @@ import DepositModal from "./DepositModal";
 import LedgerClient, { LedgerItem } from "./LedgerClient";
 
 export const metadata = {
-  title: "Ledger — OweUs",
+  title: "Ledger — StrictCode",
   description: "Accountability ledger, capital defended under pressure, and settlement history.",
 };
 
@@ -83,15 +83,15 @@ export default async function WalletPage() {
   const [contractsRes, problemsRes] = await Promise.all([
     contractIdSet.size > 0
       ? supabase
-          .from("challenge_contracts")
-          .select("id, mode, target_days, target_problems_per_day")
-          .in("id", Array.from(contractIdSet))
+        .from("challenge_contracts")
+        .select("id, mode, target_days, target_problems_per_day")
+        .in("id", Array.from(contractIdSet))
       : Promise.resolve({ data: [] }),
     problemIdSet.size > 0
       ? supabase
-          .from("problems")
-          .select("id, title, slug")
-          .in("id", Array.from(problemIdSet))
+        .from("problems")
+        .select("id, title, slug")
+        .in("id", Array.from(problemIdSet))
       : Promise.resolve({ data: [] }),
   ]);
 
@@ -205,7 +205,7 @@ export default async function WalletPage() {
       <Navbar />
       <main className="flex-1 relative">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-10 relative z-10">
-          
+
           {/* Header Banner */}
           <div className="mb-8 border-l-8 border-[#ff3333] pl-6 py-4 bg-white border-y-4 border-r-4 border-black shadow-[6px_6px_0_0_#000]">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -286,9 +286,8 @@ export default async function WalletPage() {
           {/* Top Grid: Balance Card & Info Card */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
             {/* Balance Card */}
-            <div className={`md:col-span-1 nb-box p-6 flex flex-col relative overflow-hidden border-4 border-black shadow-[6px_6px_0_0_#000] ${
-              balance < 0 ? 'bg-[#ffcc00]' : 'bg-white'
-            }`}>
+            <div className={`md:col-span-1 nb-box p-6 flex flex-col relative overflow-hidden border-4 border-black shadow-[6px_6px_0_0_#000] ${balance < 0 ? 'bg-[#ffcc00]' : 'bg-white'
+              }`}>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-xs font-black text-black uppercase tracking-widest bg-white border-2 border-black px-2 py-0.5 shadow-[2px_2px_0_0_#000]">
                   {balance < 0 ? "Penalty Tab" : balance > 0 ? "Active Credit" : "Current Standing"}

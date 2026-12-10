@@ -46,7 +46,7 @@ export function NotificationBubble({ uiState, setUiState, isAntiCheatActive }: P
           <button
             onClick={() => setUiState('HIDDEN')}
             className="absolute -top-2.5 -right-2.5 bg-black border-2 border-black text-white hover:bg-[#ff3333] transition z-10 p-0.5 shadow-[2px_2px_0_0_#000]"
-            title="Hide OweUs (Click extension icon to restore)"
+            title="Hide StrictCode (Click extension icon to restore)"
           >
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
@@ -55,7 +55,7 @@ export function NotificationBubble({ uiState, setUiState, isAntiCheatActive }: P
           <button
             onClick={() => setUiState('MODAL')}
             className="w-12 h-12 bg-[#00ff66] border-4 border-black shadow-[4px_4px_0_0_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_0_#000] active:translate-x-0 active:translate-y-0 active:shadow-none flex items-center justify-center transition-all group"
-            title="Open OweUs"
+            title="Open StrictCode"
           >
             <svg className="w-6 h-6 text-black stroke-[3]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
